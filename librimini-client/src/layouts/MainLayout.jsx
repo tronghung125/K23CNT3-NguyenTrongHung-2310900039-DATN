@@ -69,15 +69,15 @@ function MainLayout({ children, currentPage, onNavigate }) {
                     </a>
 
                     <a
-                        href="#register-cards"
-                        className={`menu-item ${isActive('register-cards') ? 'active' : ''}`}
+                        href="#registerCards"
+                        className={`menu-item ${isActive('registerCards') ? 'active' : ''}`}
                         onClick={(e) => {
                             e.preventDefault();
-                            handleNavigate('register-cards');
+                            handleNavigate('registerCards');
                         }}
                     >
                         <span>🪪</span>
-                        <span>Quản lý thẻ đăng ký</span>
+                        <span>Quản lý thẻ mượn</span>
                     </a>
 
                     <a
@@ -92,35 +92,35 @@ function MainLayout({ children, currentPage, onNavigate }) {
                         <span>Mượn và trả sách</span>
                     </a>
 
-            {account?.accountType === 'Admin' && (
-                <>
-                    <div className="menu-heading">HỆ THỐNG</div>
+                    {account?.accountType === 'Admin' && (
+                        <>
+                            <div className="menu-heading">HỆ THỐNG</div>
 
-                    <a
-                        href="#employees"
-                        className={`menu-item ${isActive('employees') ? 'active' : ''}`}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            handleNavigate('employees');
-                        }}
-                    >
-                        <span>🧑‍💼</span>
-                        <span>Quản lý nhân viên</span>
-                    </a>
+                            <a
+                                href="#employees"
+                                className={`menu-item ${isActive('employees') ? 'active' : ''}`}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleNavigate('employees');
+                                }}
+                            >
+                                <span>🧑‍💼</span>
+                                <span>Quản lý nhân viên</span>
+                            </a>
 
-                    <a
-                        href="#accounts"
-                        className={`menu-item ${isActive('accounts') ? 'active' : ''}`}
-                        onClick={(e) => {
-                            e.preventDefault();
-                            handleNavigate('accounts');
-                        }}
-                    >
-                        <span>🔐</span>
-                        <span>Quản lý tài khoản</span>
-                    </a>
-                </>
-            )}
+                            <a
+                                href="#accounts"
+                                className={`menu-item ${isActive('accounts') ? 'active' : ''}`}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    handleNavigate('accounts');
+                                }}
+                            >
+                                <span>🔐</span>
+                                <span>Quản lý tài khoản </span>
+                            </a>
+                        </>
+                    )}
                 </nav>
 
                 <div className="sidebar-footer">
@@ -150,7 +150,10 @@ function MainLayout({ children, currentPage, onNavigate }) {
                             </div>
                         </div>
 
-                        <button className="btn-logout" onClick={handleLogout}>
+                        <button
+                            className="btn-logout"
+                            onClick={handleLogout}
+                        >
                             Đăng xuất
                         </button>
                     </div>

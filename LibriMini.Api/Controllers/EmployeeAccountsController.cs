@@ -5,6 +5,7 @@ using LibriMini.Api.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 
 namespace LibriMini.Api.Controllers;
 
@@ -14,6 +15,7 @@ namespace LibriMini.Api.Controllers;
 public class EmployeeAccountsController : ControllerBase
 {
     private readonly LibriMiniDbContext _context;
+    private readonly PasswordHasher<string> _passwordHasher = new();
 
     public EmployeeAccountsController(LibriMiniDbContext context)
     {
@@ -25,6 +27,7 @@ public class EmployeeAccountsController : ControllerBase
     public async Task<ActionResult<IEnumerable<EmployeeAccountDto>>> GetEmployeeAccounts()
     {
         var accounts = await _context.EmployeeAccounts
+            .AsNoTracking()
             .Select(a => new EmployeeAccountDto
             {
                 EmployeeId = a.EmployeeId,
@@ -40,6 +43,7 @@ public class EmployeeAccountsController : ControllerBase
     public async Task<ActionResult<EmployeeAccountDto>> GetEmployeeAccount(string id)
     {
         var account = await _context.EmployeeAccounts
+            .AsNoTracking()
             .Where(a => a.EmployeeId == id)
             .Select(a => new EmployeeAccountDto
             {
@@ -89,7 +93,10 @@ public class EmployeeAccountsController : ControllerBase
         var account = new EmployeeAccount
         {
             EmployeeId = dto.EmployeeId,
-            PassWordEm = dto.PassWordEm,
+            PassWordEm = _passwordHasher.HashPassword(
+                dto.EmployeeId,
+                dto.PassWordEm
+            ),
             StatusAcount = dto.StatusAcount
         };
 
@@ -128,10 +135,12 @@ public class EmployeeAccountsController : ControllerBase
 
         account.StatusAcount = dto.StatusAcount;
 
-        // Chỉ cập nhật mật khẩu nếu người dùng cung cấp mật khẩu mới
         if (!string.IsNullOrWhiteSpace(dto.PassWordEm))
         {
-            account.PassWordEm = dto.PassWordEm;
+            account.PassWordEm = _passwordHasher.HashPassword(
+                account.EmployeeId,
+                dto.PassWordEm
+            );
         }
 
         await _context.SaveChangesAsync();

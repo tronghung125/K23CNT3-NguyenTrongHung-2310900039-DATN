@@ -5,6 +5,10 @@ import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Books from './pages/Books';
 import Readers from './pages/Readers';
+import RegisterCards from './pages/RegisterCards';
+import RegisterBooks from './pages/RegisterBooks';
+import Employees from './pages/Employees';
+import EmployeeAccounts from './pages/EmployeeAccounts';
 import { getCurrentAccount, logout } from './services/authService';
 
 function App() {
@@ -49,19 +53,20 @@ function App() {
             case 'readers':
                 return <Readers />;
 
+            case 'registerCards':
+                return <RegisterCards />;
+
+            case 'borrow-return':
+                return <RegisterBooks />;
+
+            case 'employees':
+                return <Employees />;
+
+            case 'accounts':
+                return <EmployeeAccounts />;
+
             default:
-                return (
-                    <div className="container-fluid py-4">
-                        <div className="card border-0 shadow-sm">
-                            <div className="card-body text-center py-5">
-                                <h4 className="fw-bold">Chức năng đang phát triển</h4>
-                                <p className="text-muted mb-0">
-                                    Chức năng này sẽ được xây dựng trong các bước tiếp theo.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                );
+                return <Dashboard />;
         }
     };
 

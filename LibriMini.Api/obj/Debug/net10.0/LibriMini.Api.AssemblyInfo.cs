@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LibriMini.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+49a00b79f73b9df58b97c91bfc8ea31df59cbb41")]
 [assembly: System.Reflection.AssemblyProductAttribute("LibriMini.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LibriMini.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
